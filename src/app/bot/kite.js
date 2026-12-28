@@ -1,7 +1,7 @@
 // A kite on a string. The breeze holds it to his right: it stretches out low when he walks away from it
 // and floats up high when he walks toward it. Two ribbons stream behind it. Same pixels as the robot, y points down.
 import { ACCENT } from './puppet'
-const LINE = 'rgb(92,84,78)'
+const LINE = 'rgb(92,84,78)', AIR = [186, 197, 211]
 export const SIZE = 1.9
 // Its corners around its middle, clockwise from the nose, and how far up its spine the crossbar sits
 const RIM = [[0, -8.6], [6.9, -2.4], [0, 9.2], [-6.9, -2.4]], BAR = -2.4, FOOT = 9.2
@@ -27,7 +27,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 const smooth = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v) }
 
 // The wind, about 1. Gusts and lulls come and go without repeating.
-const wind = (t) => 1 + 0.24 * Math.sin(t * 0.47) + 0.16 * Math.sin(t * 0.83 + 1) + 0.09 * Math.sin(t * 1.61 + 2)
+export const wind = (t) => 1 + 0.24 * Math.sin(t * 0.47) + 0.16 * Math.sin(t * 0.83 + 1) + 0.09 * Math.sin(t * 1.61 + 2)
 
 export class Kite {
   constructor(x, y) {
@@ -53,7 +53,7 @@ export class Kite {
     else if (this.free) {
       // Slips loose: sinks back for a beat, catches the wind, then winds up and away, down to a speck
       const f = (this.freeFor += dt), far = (this.far = 1 - smooth(f / 2.1)), pace = far ** 0.6
-      const sail = clamp((14 + 52 * Math.cos(f * 3.4)) * pace, (40 - this.x) * 1.4, (this.edge - 50 - this.x) * 1.4), climb = Math.min((-8 + 168 * smooth(f / 0.45)) * pace, (this.y - 25) * 1.6)
+      const sail = clamp((14 + 52 * Math.cos(f * 3.4)) * pace, (40 - this.x) * 1.4, (this.edge - 30 - this.x) * 1.4), climb = Math.min((-8 + 168 * smooth(f / 0.45)) * pace, (this.y - 25) * 1.6)
       this.vx += (sail - this.vx) * 5 * dt; this.vy += (-climb - this.vy) * 5 * dt
       this.x += this.vx * dt; this.y += this.vy * dt
       const want = (Math.atan2(this.vx, Math.max(-this.vy, 34)) * 180 / Math.PI) * 0.8 // nose follows its path
@@ -63,7 +63,7 @@ export class Kite {
       // It hangs back when he moves, then drifts round to where it's headed (aim). A gust lifts it, a lull lets it sink.
       const across = (hand[0] - this.hand[0]) * Math.cos(this.angle) + (hand[1] - this.hand[1]) * Math.sin(this.angle), was = [this.x, this.y]
       this.hand = hand; this.angle -= (across / this.length) * 0.4
-      const lift = (blow - 1) * 0.3, most = Math.asin(clamp((this.edge - 50 - hand[0]) / this.length, 0, 0.98))
+      const lift = (blow - 1) * 0.3, most = Math.asin(clamp((this.edge - 30 - hand[0]) / this.length, 0, 0.98))
       const want = Math.min(this.aim - lift, most)
       this.turn += ((want - this.angle) * 1.6 - this.turn * 2.1) * dt; this.angle += this.turn * dt
       this.pay += (26 - this.pay) * dt * 2
@@ -143,5 +143,20 @@ export class Kite {
       const n = Math.max(Math.abs(x - hx), Math.abs(y - hy))
       for (let i = 0; i < n; i++) dot(cx + hx + Math.round(((x - hx) * i) / n), cy + hy + Math.round(((y - hy) * i) / n), ACCENT[2])
     }
+  }
+}
+
+// A curl of air: a thin line that sweeps out, rolls over at the end, and is gone
+export class Gust {
+  constructor(x, y, angle, long, curl, wait) { Object.assign(this, { x, y, angle, long, curl, t: -wait }) }
+  step(dt) { return (this.t += dt) < 0.75 }
+  at(d) {
+    const { long, curl } = this, o = Math.max(0, d - long) / curl, r = curl * (1 - o / 9)
+    const u = d < long ? d : long + r * Math.sin(o), v = d < long ? 1.5 * (1 - Math.cos((d / long) * Math.PI * 2)) : r * Math.cos(o) - curl
+    const c = Math.cos(this.angle), s = Math.sin(this.angle); return [this.x + u * c - v * s, this.y + u * s + v * c]
+  }
+  draw(dot) {
+    const all = this.long + this.curl * 5.6, tail = smooth((this.t - 0.2) / 0.55) * all, head = (1 - (1 - clamp(this.t / 0.5, 0, 1)) ** 2) * all
+    for (let d = tail; d < head; d += 0.5) dot(...this.at(d), AIR)
   }
 }

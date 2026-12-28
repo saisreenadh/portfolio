@@ -27,15 +27,17 @@ export default function KiteBot() {
       const lying = bot.isDown()
       button.style.width = `${(lying ? 54 : 34) * PIXEL}px`
       button.style.height = `${(lying ? 32 : 50) * PIXEL}px`
-      button.style.transform = `translate(${(bot.x + (lying ? -13 * bot.dir : 0)) * PIXEL}px, ${bot.floor * PIXEL}px) translate(-50%, -100%)`
+      button.style.transform = `translate(${(bot.x + (lying ? -13 * bot.dir : 0)) * PIXEL}px, ${Math.round(bot.y) * PIXEL}px) translate(-50%, -100%)`
     }
     const resize = () => {
       // On small screens he has his own spot under the words and scrolls with the page; see globals.css
       const under = getComputedStyle(canvas).position === 'absolute', words = page.firstElementChild.getBoundingClientRect()
       const w = Math.floor(document.documentElement.clientWidth / PIXEL), h = Math.floor((under ? page.offsetHeight : window.innerHeight) / PIXEL)
-      // Elsewhere, when the words come down to his level he keeps to the right of them; at the kite's level, mostly
+      // Elsewhere, the closer the words come down to him, the further right he keeps: clear of them at his level,
+      // mostly clear at the kite's. It changes gradually so he doesn't jump as the window is resized.
       const low = under ? Infinity : h - words.bottom / PIXEL
-      bot.resize(w, h, h - 12, low < 64 ? words.right / PIXEL + 22 : low < 136 ? words.right / PIXEL - 60 : 0)
+      const clear = low < 66 ? 48 : low < 96 ? 48 - (low - 66) * 3.6 : low < 140 ? -60 : -60 - (low - 140) * 4
+      bot.resize(w, h, h - 2, Math.max(0, words.right / PIXEL + clear))
       left = Math.max(0, Math.floor(bot.min) - 60)
       top = Math.max(0, h - SKY)
       canvas.width = (w - left) * PIXEL
