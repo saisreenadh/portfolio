@@ -1,6 +1,6 @@
 // A kite on a string. The breeze holds it to his right: it stretches out low when he walks away from it
 // and floats up high when he walks toward it. Two ribbons stream behind it. Same pixels as the robot, y points down.
-import { BLUE } from './puppet'
+import { ACCENT } from './puppet'
 const LINE = 'rgb(92,84,78)'
 export const SIZE = 1.9
 // Its corners around its middle, clockwise from the nose, and how far up its spine the crossbar sits
@@ -125,23 +125,23 @@ export class Kite {
     const cx = Math.round(this.x), cy = Math.round(this.y), z = this.size * this.far, w = z * this.wide * Math.max(this.open, 0.24), angle = (this.shown * Math.PI) / 180, c = Math.cos(angle), s = Math.sin(angle)
     if (this.open > 0.5 && z > 0.3) {
       const foot = [cx - (FOOT - 0.7) * z * s, cy + (FOOT - 0.7) * z * c]
-      this.ribbon(dot, foot, 7, -0.42, 1.9, BLUE[2]); this.ribbon(dot, foot, 8, 0.12, 0, BLUE[1])
+      this.ribbon(dot, foot, 7, -0.42, 1.9, ACCENT[2]); this.ribbon(dot, foot, 8, 0.12, 0, ACCENT[1])
     }
     const rim = RIM.map(([u, v]) => [u * w, v * z]), local = (i, j) => [i * c + j * s, j * c - i * s], turned = ([x, y]) => [x * c - y * s, x * s + y * c]
     const inside = ([x, y]) => rim.every(([x0, y0], k) => { const [x1, y1] = rim[(k + 1) % 4]; return (x1 - x0) * (y - y0) >= (y1 - y0) * (x - x0) })
     // the cloth, lighter on the right, around the spot where the spars cross
     const [hx, hy] = turned([0, BAR * z]).map(Math.round), far = Math.ceil(11 * z)
-    dot(cx, cy, BLUE[1])
+    dot(cx, cy, ACCENT[1])
     for (let j = -far; j <= far; j++) for (let i = -far; i <= far; i++) {
       if (!inside(local(i, j))) continue
       const hem = !(inside(local(i + 1, j)) && inside(local(i - 1, j)) && inside(local(i, j + 1)) && inside(local(i, j - 1)))
       const [x] = local(i - hx, j - hy)
-      dot(cx + i, cy + j, hem && z > 0.4 ? BLUE[2] : x < 0 ? BLUE[1] : BLUE[0])
+      dot(cx + i, cy + j, hem && z > 0.4 ? ACCENT[2] : x < 0 ? ACCENT[1] : ACCENT[0])
     }
     // the spars, one pixel wide, out from there to each corner
     if (this.open > 0.6 && z > 0.75) for (const [x, y] of rim.map(turned)) {
       const n = Math.max(Math.abs(x - hx), Math.abs(y - hy))
-      for (let i = 0; i < n; i++) dot(cx + hx + Math.round(((x - hx) * i) / n), cy + hy + Math.round(((y - hy) * i) / n), BLUE[2])
+      for (let i = 0; i < n; i++) dot(cx + hx + Math.round(((x - hx) * i) / n), cy + hy + Math.round(((y - hy) * i) / n), ACCENT[2])
     }
   }
 }

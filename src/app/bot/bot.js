@@ -1,6 +1,6 @@
 // What he does: strolls back and forth flying his kite. Click him and he lets go, falls over,
 // gets back up, digs a new kite out of his backpack, and sends it up.
-import { Puppet, STAND, CX, CY, BLUE, turn } from './puppet'
+import { Puppet, STAND, CX, CY, ACCENT, turn } from './puppet'
 import { Kite, SIZE } from './kite'
 
 export const TICK = 1 / 30
@@ -247,7 +247,7 @@ export class Bot {
     this.puppet.draw(p)
     g.save(); g.translate(X, F); g.scale(this.dir, 1); g.drawImage(this.puppet.canvas, -CX - (this.dir < 0 ? 1 : 0), -CY - 1); g.restore()
     if (a > 0.7 && a < UP) for (let i = 0; i < 3; i++) { // seeing stars
-      const u = a * 5.2 + (i * Math.PI * 2) / 3, front = Math.sin(u) > -0.35, x = X + this.dir * (-24 + Math.cos(u) * 13), y = F - 31 + Math.sin(u) * 3, c = BLUE[front ? 0 : 2]
+      const u = a * 5.2 + (i * Math.PI * 2) / 3, front = Math.sin(u) > -0.35, x = X + this.dir * (-24 + Math.cos(u) * 13), y = F - 31 + Math.sin(u) * 3, c = ACCENT[front ? 0 : 2]
       if (front) { dot(x - 1, y, c); dot(x, y, c); dot(x + 1, y, c); dot(x, y - 1, c); dot(x, y + 1, c) } else dot(x, y, c)
     }
     for (const b of this.bits) { const n = b.life > 0.3 ? 2 : 1; g.fillStyle = `rgba(150,142,134,${clamp(b.life * 2.2, 0, 0.7)})`; g.fillRect(Math.round(X + b.x), Math.round(F + b.y), n, n) }

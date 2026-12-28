@@ -8,7 +8,7 @@ const OUT = [76, 70, 65], LIT = [108, 96, 88]
 const NEAR = [[254, 247, 237], [246, 233, 219], [230, 215, 202], [213, 197, 183]]
 const FAR = [[238, 225, 211], [230, 215, 202], [213, 197, 183], [190, 174, 161]]
 // His one color, light to dark. The second is the main one; the chest light in parts.png matches it.
-export const BLUE = [[116, 164, 255], [68, 125, 252], [46, 95, 214], [35, 67, 156], [25, 43, 101]]
+export const ACCENT = [[255, 178, 94], [250, 140, 40], [210, 102, 20], [144, 70, 18], [92, 46, 14]]
 const EYES = { shut: ['###'], happy: ['.##.', '#..#', '#..#'], x: ['#.#', '.#.', '#.#'] }
 // A boot seen from the front, toe toward you
 const BOOT = ['..####..', '.#-mm=#.', '#--mm-=#', '#=-mm-=#', '#======#'], LEATHER = { '#': OUT, '=': LIT, '-': [136, 121, 111], m: [151, 135, 123] }
@@ -96,15 +96,15 @@ export class Puppet {
     // antenna, with a little lag
     const lag = p.lag || 0, [ax, ay] = facing ? [0, -21.4] : [-7.2, -18], b0 = H(ax, ay), b1 = H(ax - (facing ? 0 : 1) - lag * 0.5, ay - 2.4), tip = H(ax - (facing ? 0 : 2) - lag, ay - 5 + (facing ? 1 : 0))
     this.limb([[...b0, 1], [...b1, 0.9], [...tip, 0.9]], [OUT, OUT, OUT, OUT])
-    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 2; i++) this.dot(tip[0] + i, tip[1] + j, BLUE[i < 0 ? (j > 0 ? 4 : 3) : j > 0 ? 2 : 1])
-    // eyes: pills follow the head's tilt, the other shapes stay upright so they read cleanly; the lightest blue glows on the dark visor
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 2; i++) this.dot(tip[0] + i, tip[1] + j, ACCENT[i < 0 ? (j > 0 ? 4 : 3) : j > 0 ? 2 : 1])
+    // eyes: pills follow the head's tilt, the other shapes stay upright so they read cleanly; the lightest shade glows on the dark visor
     const eye = EYES[p.face], gaze = p.gaze || [0, 0]
     for (const [ex, ey] of facing ? [[-4, -9.6], [3, -9.6]] : [[5, -9.3], [9.8, -9.9]]) {
       const cx = ex + gaze[0], cy = ey + gaze[1], c = H(cx, cy), h = p.face === 'wide' ? 3.4 : p.face === 'half' ? 1 : 2.5
-      if (eye) eye.forEach((row, j) => [...row].forEach((v, i) => v === '#' && this.dot(Math.floor(c[0] - eye[0].length / 2 + 0.5) + i, Math.floor(c[1] - eye.length / 2 + 0.5) + j, BLUE[0])))
+      if (eye) eye.forEach((row, j) => [...row].forEach((v, i) => v === '#' && this.dot(Math.floor(c[0] - eye[0].length / 2 + 0.5) + i, Math.floor(c[1] - eye.length / 2 + 0.5) + j, ACCENT[0])))
       else {
         const u = H(cx, cy - h), v = H(cx, cy + h), n = Math.round(Math.max(Math.abs(u[0] - v[0]), Math.abs(u[1] - v[1]))) || 1, tall = Math.abs(u[1] - v[1]) >= Math.abs(u[0] - v[0])
-        for (let i = 0; i <= n; i++) { const x = u[0] + ((v[0] - u[0]) * i) / n, y = u[1] + ((v[1] - u[1]) * i) / n; this.dot(x, y, BLUE[0]); this.dot(x + (tall ? 1 : 0), y + (tall ? 0 : 1), BLUE[0]); if (p.face === 'wide') this.dot(x - (tall ? 1 : 0), y - (tall ? 0 : 1), BLUE[0]) }
+        for (let i = 0; i <= n; i++) { const x = u[0] + ((v[0] - u[0]) * i) / n, y = u[1] + ((v[1] - u[1]) * i) / n; this.dot(x, y, ACCENT[0]); this.dot(x + (tall ? 1 : 0), y + (tall ? 0 : 1), ACCENT[0]); if (p.face === 'wide') this.dot(x - (tall ? 1 : 0), y - (tall ? 0 : 1), ACCENT[0]) }
       }
     }
     if (p.between) p.between(this)
