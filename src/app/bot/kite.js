@@ -1,5 +1,5 @@
 // A kite on a string. The breeze holds it to his right: it stretches out low when he walks away from it
-// and floats up high when he walks toward it. Its ribbon streams behind it. Same pixels as the robot, y points down.
+// and floats up high when he walks toward it. Two ribbons stream behind it. Same pixels as the robot, y points down.
 import { BLUE } from './puppet'
 const LINE = 'rgb(92,84,78)'
 export const SIZE = 1.9
@@ -125,7 +125,7 @@ export class Kite {
     const cx = Math.round(this.x), cy = Math.round(this.y), z = this.size * this.far, w = z * this.wide * Math.max(this.open, 0.24), angle = (this.shown * Math.PI) / 180, c = Math.cos(angle), s = Math.sin(angle)
     if (this.open > 0.5 && z > 0.3) {
       const foot = [cx - (FOOT - 0.7) * z * s, cy + (FOOT - 0.7) * z * c]
-      this.ribbon(dot, foot, 9, 0, 0, BLUE[1])
+      this.ribbon(dot, foot, 7, -0.42, 1.9, BLUE[2]); this.ribbon(dot, foot, 8, 0.12, 0, BLUE[1])
     }
     const rim = RIM.map(([u, v]) => [u * w, v * z]), local = (i, j) => [i * c + j * s, j * c - i * s], turned = ([x, y]) => [x * c - y * s, x * s + y * c]
     const inside = ([x, y]) => rim.every(([x0, y0], k) => { const [x1, y1] = rim[(k + 1) % 4]; return (x1 - x0) * (y - y0) >= (y1 - y0) * (x - x0) })
