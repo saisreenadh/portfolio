@@ -5,11 +5,14 @@ import { wind } from './kite'
 const RISE = 13 // how much higher the middle is than the ends
 export const GRASS = [[172, 208, 104], [126, 181, 82], [96, 150, 68], [66, 115, 54]]
 const DIRT = [[178, 126, 88], [152, 104, 72], [120, 79, 56]], STONE = [[186, 178, 168], [146, 137, 128], [112, 104, 97]]
-// Where tufts grow, from -1 at the left end to 1 at the right. front ones stand nearer to us than he does.
+// Tiny flowers down in the grass: the petals, then the middle
+const BLOOMS = { white: [[255, 252, 240], [246, 196, 70]], blue: [[150, 208, 255], [255, 246, 214]] }
+// Where things grow, from -1 at the left end to 1 at the right. front ones stand nearer to us than he does.
 const PLANTS = [
   { u: -0.84, tall: 4, tuft: 4 }, { u: -0.62, tall: 5, tuft: 4 }, { u: -0.42, tall: 5, tuft: 5 }, { u: -0.1, tall: 6, tuft: 5 }, { u: 0.08, tall: 4, tuft: 3 },
   { u: 0.36, tall: 5, tuft: 5 }, { u: 0.6, tall: 6, tuft: 4 }, { u: 0.8, tall: 4, tuft: 4 },
   { u: -0.28, tall: 3, tuft: 3, front: 3 }, { u: 0.22, tall: 3, tuft: 3, front: 4 },
+  { u: -0.52, tall: 2, bloom: 'white', front: 5 }, { u: -0.18, tall: 2, bloom: 'blue', front: 5 }, { u: 0.15, tall: 2, bloom: 'white', front: 6 }, { u: 0.52, tall: 2, bloom: 'blue', front: 5 },
 ]
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 // The same scatter every time: 0 to 1 for any whole number
@@ -58,7 +61,11 @@ export class Hill {
     for (const p of this.plants) {
       if (!p.front === front) continue
       const y = Math.round(this.at(p.x)) + (p.front || 1), bend = (k) => Math.round(p.lean * k * k)
-      for (let b = 0; b < p.tuft; b++) {
+      if (p.bloom) {
+        const x = p.x + Math.round(p.lean * 0.4), [petal, middle] = BLOOMS[p.bloom]
+        dot(p.x, y, GRASS[3]); for (const [i, j] of [[-1, 2], [1, 2], [0, 1], [0, 3]]) dot(x + i, y - j, petal)
+        dot(x, y - 2, middle)
+      } else for (let b = 0; b < p.tuft; b++) {
         const out = b - (p.tuft - 1) / 2, tall = Math.max(2, p.tall - Math.abs(out) - (speck(p.i * 9 + b) > 0.6))
         for (let k = 0; k < tall; k++) dot(p.x + Math.round(out * (1 + k * 0.28)) + bend(k / p.tall), y - k, b % 2 ? GRASS[2] : GRASS[3])
       }
