@@ -2,7 +2,7 @@ import KiteBot from './bot/KiteBot'
 
 const experience = [
   { org: 'Neo Scholar', role: '2026 Cohort' },
-  { org: 'xAI', role: 'Member of Technical Staff, Grok Imagine' },
+  { org: 'xAI', role: 'Member of Technical Staff' },
   { org: 'AWS', role: 'MCP & AI Agents' },
   { org: 'Stanford', role: 'Computer Science (AI)' },
 ]
