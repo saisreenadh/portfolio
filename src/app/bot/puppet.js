@@ -8,7 +8,7 @@ const OUT = [76, 70, 65], LIT = [108, 96, 88]
 const NEAR = [[254, 247, 237], [246, 233, 219], [230, 215, 202], [213, 197, 183]]
 const FAR = [[238, 225, 211], [230, 215, 202], [213, 197, 183], [190, 174, 161]]
 // His one color, light to dark. The second is the main one; the chest light in parts.png matches it.
-export const ACCENT = [[255, 146, 124], [240, 94, 76], [196, 62, 50], [136, 44, 38], [88, 30, 28]]
+export const ACCENT = [[158, 214, 255], [88, 174, 246], [50, 132, 210], [36, 90, 148], [24, 58, 98]]
 const EYES = { shut: ['###'], happy: ['.##.', '#..#', '#..#'], x: ['#.#', '.#.', '#.#'] }
 // A boot seen from the front, toe toward you
 const BOOT = ['..####..', '.#-mm=#.', '#--mm-=#', '#=-mm-=#', '#======#'], LEATHER = { '#': OUT, '=': LIT, '-': [136, 121, 111], m: [151, 135, 123] }
