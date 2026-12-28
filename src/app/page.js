@@ -1,4 +1,4 @@
-import Ribbon from './components/Ribbon'
+import KiteBot from './bot/KiteBot'
 
 const experience = [
   { org: 'Neo Scholar', role: '2026 Cohort' },
@@ -9,38 +9,31 @@ const experience = [
 
 export default function Home() {
   return (
-    <div className="home">
-      <main className="home-content">
-        <div className="home-inner">
-          <h1 className="home-name">Sreenadh Yandapalli</h1>
-          <div className="home-meta">San Francisco &amp; San Diego</div>
+    <main className="home">
+      <div className="home-inner">
+        <h1 className="home-name">Sreenadh Yandapalli</h1>
+        <div className="home-meta">San Francisco &amp; San Diego</div>
 
-          <p>
-            Previously Grok Imagine at <a className="home-link" href="https://x.ai">xAI</a>, and studying
-            Computer Science (AI) at <a className="home-link" href="https://www.stanford.edu">Stanford</a>.
-            I focus on applied AI, infrastructure, and product.
-          </p>
+        <p>
+          I previously worked on Grok at <a className="home-link" href="https://x.ai">xAI</a>, and studied
+          Computer Science at <a className="home-link" href="https://www.stanford.edu">Stanford</a>. I enjoy
+          working on applied AI, infrastructure, and product.
+        </p>
 
-          <p>
-            You can find me on <a className="home-link" href="https://github.com/saisreenadh">GitHub</a> and{' '}
-            <a className="home-link" href="https://www.linkedin.com/in/sreenadh-yandapalli/">LinkedIn</a>, or
-            reach me via <a className="home-link" href="mailto:syandapalli@stanford.edu">email</a>.
-          </p>
+        <p>
+          Feel free to <a className="home-link" href="mailto:syandapalli@stanford.edu">reach out</a>!
+        </p>
 
-          <div className="home-section">
-            <div className="home-label">Experience</div>
-            {experience.map((item) => (
-              <div key={item.org}>
-                {item.org} <span className="home-dim">— {item.role}</span>
-              </div>
-            ))}
-          </div>
+        <div className="home-section">
+          <div className="home-label">Experience</div>
+          {experience.map((item) => (
+            <div key={item.org}>
+              {item.org} <span className="home-dim">— {item.role}</span>
+            </div>
+          ))}
         </div>
-
-        <aside className="home-strip" aria-hidden="true">
-          <Ribbon />
-        </aside>
-      </main>
-    </div>
+      </div>
+      <KiteBot />
+    </main>
   )
 }

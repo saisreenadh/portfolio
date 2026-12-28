@@ -1,10 +1,9 @@
 import './globals.css'
-import Loader from './components/Loader'
 import { GeistSans } from 'geist/font/sans'
 
 const title = 'Sreenadh Yandapalli'
 const description =
-  'Previously Grok Imagine at xAI, and studying Computer Science (AI) at Stanford. Focused on applied AI, infrastructure, and product.'
+  'I previously worked on Grok at xAI, and studied Computer Science at Stanford. I enjoy working on applied AI, infrastructure, and product.'
 
 export const metadata = {
   title,
@@ -21,10 +20,7 @@ export const viewport = { themeColor: '#fafafa' }
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={GeistSans.variable}>
-      <body>
-        <Loader />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   )
 }
