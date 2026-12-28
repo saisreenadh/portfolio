@@ -3,7 +3,7 @@ import { GeistSans } from 'geist/font/sans'
 
 const title = 'Sreenadh Yandapalli'
 const description =
-  'I previously worked on Grok at xAI, and studied Computer Science at Stanford. I enjoy working on applied AI, infrastructure, and product.'
+  'I previously worked on Grok at xAI and studied Computer Science at Stanford. I enjoy working on applied AI, infrastructure, and product.'
 
 export const metadata = {
   title,

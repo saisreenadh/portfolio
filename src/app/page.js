@@ -15,7 +15,7 @@ export default function Home() {
         <div className="home-meta">San Francisco &amp; San Diego</div>
 
         <p>
-          I previously worked on Grok at <a className="home-link" href="https://x.ai">xAI</a>, and studied
+          I previously worked on Grok at <a className="home-link" href="https://x.ai">xAI</a> and studied
           Computer Science at <a className="home-link" href="https://www.stanford.edu">Stanford</a>. I enjoy
           working on applied AI, infrastructure, and product.
         </p>
