@@ -25,7 +25,7 @@ export default function Home() {
         </p>
 
         <div className="home-section">
-          <div className="home-label">Experience</div>
+          <div className="home-label">Recently</div>
           {experience.map((item) => (
             <div key={item.org}>
               {item.org} <span className="home-dim">— {item.role}</span>
